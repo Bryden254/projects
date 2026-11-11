@@ -1,0 +1,27 @@
+body{
+  background-color:lightblue;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+
+h1{
+  color:darkblue;
+}
+h2{
+  color:navy;
+}
+p{
+  font-size:18px;
+}
+ul{
+  display:inline-block;
+  text-align:left;
+}
+button{
+  background-color:lightgray;
+  border:none;
+  padding:10px 20px;
+  font-size:16px;
+  cursor:pointer;
+}
