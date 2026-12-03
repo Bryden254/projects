@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sidebar">
+    <h2>SMS Portal</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Students</a>
+    <a href="#">Register Student</a>
+    <a href="#">Reports</a>
+    <a href="#">Settings</a>
+  </div>
+  <main class="main-content">
+    <header>
+      <h1>Student Management System</h1>
+      <p>Welcome, Administrator</p>
+    </header>
+    <section class="cards">
+      <div class="card">
+        <h3>Total Students</h3>
+        <p>250</p>
+      </div>
+      <div class="card">
+        <h3>Male Students</h3>
+        <p>140</p>
+      </div>
+      <div class="card">
+        <h3>Female Students</h3>
+        <p>110</p>
+      </div>
+    </section>
+    <section class="registration">
+      <h2>Register New Student</h2>
+      <form id="studentForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="text" id="admission" placeholder="Admission Number" required>
+        <input type="email" id="email" placeholder="Email Address" required>
+        <input type="text" id="course" placeholder="Course" required>
+        <select id="courseSelect" required>
+          <option value="">Select course</option>
+          <option>Computer Science</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+        </select>
+        <button type="submit">Register Student</button>
+      </form>
+    </section>
+    <section class="student-list">
+      <h2>Registered Students</h2>
+      <input type="text" id="search" placeholder="Search student...">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Admission No.</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="studentTable"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
