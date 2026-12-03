@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Hotel Management System</title>
+<style>
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:arial,sans-serif;
+  }
+  body{
+    background:#f1f5f9;
+    color:#1e293b;
+  }
+  .sidebar{
+    position:fixed;
+    width:240px;
+    height:100vh;
+    background:#172554;
+    color:white;
+    padding:25px 15px;
+    overflow-y:auto;
+  }
+  .sidebar h2{
+    text-align:center;
+    margin-bottom:35px;
+    color:#fbbf24;
+  }
+  .sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:14px;
+    margin:7px 0;
+    border-radius:6px;
+  }
+  .sidebar a:hover,
+  .sidebar a.active{
+    background:#2563eb;
+  }
+  .main{
+    margin-left:240px;
+    padding:25px;
+  }
+  .header h1{
+    font-size:25px;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-bottom:25px;
+  }
+.card{
+  background:white;
+  padding:22px;
+  border-radius:10px;
+  box-shadow:0 2px 8px #00000010;
+}
+.card h3{
+  font-size:14px;
+  color:#64748b;
+}
+.card p{
+  font-size:27px;
+  font-weight:bold;
+  margin-top:12px;
+}
+.blue{border-left:5px solid #2563eb;}
+.green{border-left:5px solid #16a34a;}
+.orange{border-left:5px solid #f59e0b;}
+.purple{border-left:5px solid #9333ea;}
+.panel{
+  background:white;
+  padding:22px;
+  border-radius:10px;
+  margin-bottom:25px;
+  overflow-x:auto;
+}
+.panel h2{
+  margin-bottom:20px;
+}
+input,select{
+  padding:11px;
+  border:1px solid #cbd5e1;
+  border-radius:5px;
+  width:100%;
+  margin:7px 0 14px;
+}
+button{
+  background:#2563eb;
+  color:white;
+  padding:11px 18px;
+  border-radius:5px;
+  cursor:pointer;
+}
+button:hover{
+  background:#1d4ed8;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:600px;
+}
+th,td{
+  text-align:left;
+  padding:14px;
+  border-bottom:1px solid #e2e8f0;
+}
+th{
+  background:#eff6ff;
+}
+.status{
+  padding:5px 9px;
+  border-radius:12px;
+  font-size:12px;
+}
+.available{
+  background:#dcfce7;
+  color:#166534;
+}
+.occupied{
+  background:#fee2e2;
+  color:#991b1b;
+}
+.booked{
+  background:#fef3c7;
+  color:#92400e;
+}
+@media(max-width:900px){
+  .cards{
+    grid-template-columns:repeat(2, 1fr);
+  }
+}
+@media(max-width:600px){
+  .sidebar{
+    position:static;
+    width:100%;
+    height:auto;
+  }
+  .sidebar a {
+    display: inline-block;
+    padding: 8px;
+  }
+ 
+  .main {
+    margin-left: 0;
+    padding: 15px;
+  }
+ 
+  .cards {
+    grid-template-columns: 1fr;
+  }
+ 
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+ 
+<body>
+ 
+<div class="sidebar">
+  <h2>HOTEL MANAGER</h2>
+  <a href="#dashboard" class="active">Dashboard</a>
+  <a href="#rooms">Manage Rooms</a>
+  <a href="#guests">Guest Registration</a>
+  <a href="#reservations">Reservations</a>
+  <a href="#payments">Payments</a>
+  <a href="#reports">Reports</a>
+</div>
+ 
+<div class="main">
+ 
+<header class="header" id="dashboard">
+  <h1>Dashboard</h1>
+  <p>Administrator | 2026</p>
+</header>
+ 
+<section class="cards">
+  <div class="card blue">
+    <h3>Total Rooms</h3>
+    <p id="total">120</p>
+  </div>
+ 
+  <div class="card green">
+    <h3>Available Rooms</h3>
+    <p id="available">85</p>
+  </div>
+ 
+  <div class="card orange">
+    <h3>Occupied Rooms</h3>
+    <p id="occupied">35</p>
+  </div>
+ 
+  <div class="card purple">
+    <h3>Total Bookings</h3>
+    <p id="bookings">24</p>
+  </div>
+</section>
+ 
+<section class="panel" id="rooms">
+  <h2>Room Management</h2>
+ 
+  <table>
+    <thead>
+      <tr>
+        <th>Room No.</th>
+        <th>Room Type</th>
+        <th>Price (Ksh)</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+ 
+    <tbody id="roomTable">
+      <tr>
+        <td>101</td>
+        <td>Single</td>
+        <td>2500</td>
+        <td><span class="status available">Available</span></td>
+      </tr>
+ 
+      <tr>
+        <td>102</td>
+        <td>Double</td>
+        <td>4000</td>
+        <td><span class="status occupied">Occupied</span></td>
+      </tr>
+ 
+      <tr>
+        <td>103</td>
+        <td>Deluxe</td>
+        <td>6500</td>
+        <td><span class="status available">Available</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+ 
+<section class="panel" id="guests">
+  <h2>Guest Registration</h2>
+ 
+  <form id="guestForm">
+    <label>Guest Full Name</label>
+    <input type="text" id="guestName"
+      placeholder="Enter guest name" required>
+ 
+    <label>Phone Number</label>
+    <input type="tel" id="phone"
+      placeholder="Enter phone number" required>
+ 
+    <label>Room Number</label>
+    <input type="number" id="room"
+      placeholder="Enter room number" required>
+ 
+    <label>Check-in Date</label>
+    <input type="date" id="checkin" required>
+ 
+    <label>Check-out Date</label>
+    <input type="date" id="checkout" required>
+ 
+    <button type="submit">Register Guest</button>
+  </form>
+</section>
+ 
+<section class="panel" id="reservations">
+  <h2>Guest Reservations</h2>
+ 
+  <table>
+    <thead>
+      <tr>
+        <th>Guest Name</th>
+        <th>Phone</th>
+        <th>Room</th>
+        <th>Check-in</th>
+        <th>Check-out</th>
+      </tr>
+    </thead>
+ 
+    <tbody id="guestTable">
+    </tbody>
+  </table>
+</section>
+ 
+<section class="panel" id="payments">
+  <h2>Hotel Payments</h2>
+ 
+  <label>Guest Name</label>
+  <input type="text" id="payer" placeholder="Guest name">
+ 
+  <label>Amount (Ksh)</label>
+  <input type="number" id="amount" placeholder="Enter amount">
+ 
+  <button onclick="recordPayment()">Record Payment</button>
+ 
+  <h3 style="margin-top:20px">
+    Total Revenue: Ksh <span id="revenue">0</span>
+  </h3>
+</section>
+ 
+<section class="panel" id="reports">
+  <h2>Hotel Reports</h2>
+  <p>Guest registrations and payment records are displayed in this dashboard.</p>
+</section>
+ 
+</div>
+ 
+<script>
+let revenue = 0;
+let bookings = 24;
+ 
+document.getElementById("guestForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+ 
+  const name = document.getElementById("guestName").value;
+  const phone = document.getElementById("phone").value;
+  const room = document.getElementById("room").value;
+  const checkin = document.getElementById("checkin").value;
+  const checkout = document.getElementById("checkout").value;
+ 
+  if (new Date(checkout) <= new Date(checkin)) {
+    alert("Check-out must be after check-in.");
+    return;
+  }
+ 
+  const table = document.getElementById("guestTable");
+  const row = table.insertRow();
+ 
+  [name, phone, room, checkin, checkout]
+  .forEach(value => {
+    row.insertCell().textContent = value;
+  });
+ 
+  bookings++;
+  document.getElementById("bookings").textContent = bookings;
+ 
+  alert("Guest registered successfully!");
+  this.reset();
+});
+ 
+function recordPayment() {
+  const payer = document.getElementById("payer").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+ 
+  if (!payer || amount <= 0 || !Number.isFinite(amount)) {
+    alert("Enter a guest name and valid payment amount.");
+    return;
+  }
+ 
+  revenue += amount;
+ 
+  document.getElementById("revenue").textContent =
+    revenue.toLocaleString();
+ 
+  alert("Payment recorded for " + payer);
+ 
+  document.getElementById("payer").value = "";
+  document.getElementById("amount").value = "";
+}
+</script>
+ 
+</body>
+</html>
